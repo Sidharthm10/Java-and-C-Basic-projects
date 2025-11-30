@@ -1,0 +1,55 @@
+#include<stdio.h>
+#include<stdlib.h>
+int main()
+{
+    int i=0,j=0,n,m,flag,index=0,hit=0,page_faults=0,rq[50],p[50];
+    float hr=0,mr=0;
+    printf("Enter the number of frames: ");
+    scanf("%d",&m);
+    printf("Enter the number of pages: ");
+    scanf("%d",&n);
+    printf("Enter the reference string: ");
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&rq[i]);
+    }
+    for(j=0;j<m;j++)
+    {
+        p[j]=-1;
+    }
+    for(i=0;i<n;i++)
+    {
+        flag=1;
+        for(j=0;j<m;j++)
+        {
+            if(rq[i]==p[j])
+            {
+                printf("\n Hit\n");
+                flag=0;
+                hit++;
+                break;
+            }
+        }    
+            if(flag==1)
+            {
+                p[index]=rq[i];
+                index=(index+1)%m;
+                page_faults++;
+                for(j=0;j<m;j++)
+                {
+                    printf("\npage %d:",j+1);
+                    if(p[j]==-1)
+                        printf("empty\n");
+                    else
+                        printf("%d",p[j]);
+                }
+                printf("\n\n");
+            }
+    }
+    printf("Total number of hits is %d",hit);
+    printf("Total number of page faults is %d",page_faults);
+    hr=(float)hit/n;
+    mr=(float)page_faults/n;
+    printf("The Hit ratio is %f",hr);
+    printf("The Miss ratio is %f",mr);
+}
